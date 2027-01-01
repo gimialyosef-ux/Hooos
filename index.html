@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}الوظائف المتاحة{% endblock %}{% block content %}
+<section class="hero"><div><p class="eyebrow">فرص العمل المنشورة</p><h1>ابحث عن فرصتك المهنية</h1><p>تصفح الإعلانات وأرسل طلبك وتابع حالته من حسابك.</p></div></section>
+<form class="search card" method="get"><input name="q" value="{{ q }}" placeholder="المسمى الوظيفي أو الجهة"><input name="city" value="{{ city }}" placeholder="المدينة"><button>بحث عن وظيفة</button></form>
+<div class="section-head"><h2>الوظائف المتاحة</h2><span>{{ jobs|length }} إعلان</span></div>
+<div class="grid">{% for job in jobs %}<article class="card job"><span class="tag">{{ job.city }}</span><h3>{{ job.title }}</h3><p class="muted">{{ job.agency }}</p><p>{{ job.description[:160] }}{% if job.description|length>160 %}…{% endif %}</p><div class="job-foot"><small>آخر موعد: {{ job.deadline }}</small><a class="button" href="{{ url_for('job_detail',job_id=job.id) }}">التفاصيل</a></div></article>
+{% else %}<div class="card empty">لا توجد إعلانات مطابقة حالياً. ستظهر هنا الوظائف التي يضيفها مدير المنصة من مصادر رسمية.</div>{% endfor %}</div>{% endblock %}
